@@ -1,0 +1,51 @@
+@model Web_Store.Models.ProductDetailViewModel
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div id="content">
+    <h2>Product Details</h2>
+    <div class="col col_13">
+        <a rel="lightbox[portfolio]" href="@Model.Product.ImageUrl" title="@Model.Product.Name">
+            <img src="@Model.Product.ImageUrl" alt="@Model.Product.Name" />
+        </a>
+    </div>
+    <div class="col col_13 no_margin_right">
+        <table>
+            <tr>
+                <td height="30" width="160">Price:</td>
+                <td>$@string.Format("{0:0.##}", Model.Product.Price ?? 0)</td>
+            </tr>
+            <tr>
+                <td height="30">Availability:</td>
+                <td>In Stock</td>
+            </tr>
+            <tr>
+                <td height="30">Model:</td>
+                <td>Product @Model.Product.Id</td>
+            </tr>
+            <tr>
+                <td height="30">Manufacturer:</td>
+                <td>@(Model.Product.Category?.Name ?? "Unknown")</td>
+            </tr>
+            <tr><td height="30">Quantity</td><td><input type="text" value="1" style="width: 20px; text-align: right" /></td></tr>
+        </table>
+        <div class="cleaner h20"></div>
+        <a href="#" class="add_to_cart">Add to Cart</a>
+    </div>
+    <div class="cleaner h30"></div>
+
+    <h4>Other Products</h4>
+    @foreach (var p in Model.Others)
+    {
+        <div class="col col_14 product_gallery">
+            <a href="@Url.Action("Detail", "Product", new { id = p.Id })"><img src="@p.ImageUrl" alt="@p.Name" /></a>
+            <h3>@p.Name</h3>
+            <p class="product_price">$ @string.Format("{0:0.##}", p.Price ?? 0)</p>
+            <a href="#" class="add_to_cart">Add to Cart</a>
+        </div>
+    }
+    <a href="#" class="more float_r">View all</a>
+
+    <div class="cleaner"></div>
+</div>

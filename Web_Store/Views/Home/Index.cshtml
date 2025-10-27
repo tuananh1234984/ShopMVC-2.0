@@ -1,0 +1,27 @@
+﻿@model List<Web_Store.Data.Models.Product>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div id="content">
+    @if (Model != null && Model.Count > 0)
+    {
+        for (int i = 0; i < Model.Count; i++)
+        {
+            var p = Model[i];
+            var itemClass = (i % 3 == 2) ? "col col_14 product_gallery no_margin_right" : "col col_14 product_gallery";
+            <div class="@itemClass">
+                <a href="#"><img src="@p.ImageUrl" alt="@p.Name" /></a>
+                <h3>@p.Name</h3>
+                <p class="product_price">$ @string.Format("{0:0.##}", p.Price ?? 0)</p>
+                <a href="#" class="add_to_cart">Add to Cart</a>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No products available.</p>
+    }
+</div>
+<div class="cleaner"></div>

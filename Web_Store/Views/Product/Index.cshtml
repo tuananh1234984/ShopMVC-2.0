@@ -1,0 +1,41 @@
+@model List<Web_Store.Data.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div id="content">
+    @{
+        var groups = new[] { "Etiam In Tellus", "Hendrerit Justo", "Maecenas A Diam" };
+        int groupSize = 3;
+        int total = Model?.Count ?? 0;
+    }
+
+    @for (int g = 0; g < groups.Length; g++)
+    {
+        var start = g * groupSize;
+        if (start >= total) { break; }
+        var products = Model!.Skip(start).Take(groupSize).ToList();
+        <h2>@groups[g]</h2>
+        @for (int i = 0; i < products.Count; i++)
+        {
+            var p = products[i];
+            var itemClass = (i == products.Count - 1) ? "col col_14 product_gallery no_margin_right" : "col col_14 product_gallery";
+            <div class="@itemClass">
+                <a href="@Url.Action("Detail", "Product", new { id = p.Id })"><img src="@p.ImageUrl" alt="@p.Name" /></a>
+                <h3>@p.Name</h3>
+                <p class="product_price">$ @string.Format("{0:0.##}", p.Price ?? 0)</p>
+                <a href="#" class="add_to_cart">Add to Cart</a>
+            </div>
+        }
+        <a href="#" class="more float_r">View all</a>
+        <div class="cleaner h50"></div>
+    }
+
+    @if (total == 0)
+    {
+        <p>No products available.</p>
+    }
+
+    <div class="cleaner"></div>
+</div>
